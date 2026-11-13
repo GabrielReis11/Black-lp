@@ -30,6 +30,23 @@ if ($siteUrl !== '') {
 <!doctype html>
 <html lang="pt-BR">
 <head>
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+
+            var firstScript = d.getElementsByTagName(s)[0];
+            var tagManagerScript = d.createElement(s);
+            var dataLayerParam = l !== 'dataLayer' ? '&l=' + l : '';
+
+            tagManagerScript.async = true;
+            tagManagerScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dataLayerParam;
+            firstScript.parentNode.insertBefore(tagManagerScript, firstScript);
+        })(window, document, 'script', 'dataLayer', 'GTM-NMJ5PBSJ');
+    </script>
+    <!-- End Google Tag Manager -->
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -79,6 +96,18 @@ if ($siteUrl !== '') {
     <?php require __DIR__ . '/include/cdns.php'; ?>
 </head>
 <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-NMJ5PBSJ"
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+            title="Google Tag Manager"
+        ></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
     <header>
         <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-dark" aria-label="Navegação principal">
             <div class="container">
