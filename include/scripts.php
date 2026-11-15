@@ -27,6 +27,28 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('a[href*="wa.me/"], a[href*="api.whatsapp.com/"]').forEach(function (link) {
+            link.addEventListener('click', function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    event: 'whatsapp_click',
+                    link_url: this.href,
+                    link_text: this.textContent.trim()
+                });
+            });
+        });
+
+        document.querySelectorAll('form[action*="formsubmit.co"]').forEach(function (form) {
+            form.addEventListener('submit', function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    event: 'lead_form_submit',
+                    form_id: this.id || '',
+                    form_action: this.action
+                });
+            });
+        });
+
         <?php if (!empty($plugins['aos'])): ?>
         AOS.init({
             duration: 1000,
