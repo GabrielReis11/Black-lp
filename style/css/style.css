@@ -83,6 +83,7 @@ section {
   background-color: #000000;
   color: #ffffff;
   font-weight: 600;
+  text-decoration: none;
   transition: all 0.3s ease;
 }
 .btn-custom:hover, .btn-custom:focus-visible {
@@ -92,6 +93,14 @@ section {
 }
 .btn-custom i {
   font-size: 1.2rem;
+}
+.btn-custom.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.btn-custom.is-disabled:hover {
+  background-color: #000000;
+  transform: none;
 }
 
 .hero {
@@ -176,9 +185,32 @@ section {
   object-fit: cover;
   object-position: left;
 }
+.about .card-zone .profile-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(145deg, #f025a1, #000000 82%);
+  color: #ffffff;
+  font-family: "Archivo", sans-serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+}
 .about .card-zone .text-dona {
   color: #333333;
   font-size: 1rem;
+}
+.about .card-zone .profile-card {
+  flex: 1;
+}
+.about .card-zone .profile-content {
+  display: flex;
+  flex-direction: column;
+}
+.about .card-zone .profile-contacts {
+  margin-top: auto !important;
+  padding-top: 1.5rem;
 }
 @media (max-width: 767.98px) {
   .about .card-zone {

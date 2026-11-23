@@ -36,9 +36,36 @@
       object-position: left;
     }
 
+    .profile-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(145deg, $color-primary, $color-black 82%);
+      color: $color-white;
+      font-family: $font-title;
+      font-size: 3.5rem;
+      font-weight: 700;
+    }
+
     .text-dona {
       color: $color-text;
       font-size: 1rem;
+    }
+
+    .profile-card {
+      flex: 1;
+    }
+
+    .profile-content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-contacts {
+      margin-top: auto !important;
+      padding-top: 1.5rem;
     }
   }
 

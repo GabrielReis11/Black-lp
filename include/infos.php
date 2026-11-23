@@ -31,6 +31,27 @@ $contatos = [
     'email' => 'jssjess93@yahoo.com.br',
 ];
 
+$jessica = [
+    'instagram' => 'https://www.instagram.com/jess.midias/',
+    'whatsapp' => $contatos['whatsapp'],
+];
+
+/**
+ * Perfil e contato direto do Gabriel.
+ *
+ * Dados usados no perfil do Gabriel dentro da seção Sobre nós.
+ */
+$gabriel = [
+    'nome' => 'Gabriel Reis',
+    'atuacao' => 'Programador & Video Maker',
+    'foto' => 'img/foto-gabriel-reis.jpg',
+    'instagram' => 'https://www.instagram.com/gabriel.reiss/',
+    'whatsapp' => [
+        'numero' => '5579988073579',
+        'mensagem' => 'Olá, Gabriel! Vi seu trabalho no site da Black e gostaria de conversar sobre a criação de um site.',
+    ],
+];
+
 /**
  * Dependências opcionais. Os includes cdns.php e scripts.php usam estas flags
  * para evitar o carregamento de bibliotecas que a página não utiliza.

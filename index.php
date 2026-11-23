@@ -2,6 +2,12 @@
 require_once __DIR__ . '/include/infos.php';
 
 $whatsappUrl = getWhatsLink($contatos);
+$jessicaWhatsappUrl = getWhatsLink(['whatsapp' => $jessica['whatsapp']]);
+$gabrielWhatsappUrl = trim($gabriel['whatsapp']['numero']) !== ''
+    ? getWhatsLink(['whatsapp' => $gabriel['whatsapp']])
+    : '';
+$gabrielInstagramUrl = trim($gabriel['instagram']);
+$gabrielFotoDisponivel = is_file(__DIR__ . '/' . $gabriel['foto']);
 $siteUrl = rtrim($site_config['url_site'], '/');
 $socialImage = $siteUrl !== ''
     ? $siteUrl . '/' . ltrim($site_config['imagem_social'], '/')
@@ -154,8 +160,8 @@ if ($siteUrl !== '') {
 
         <section id="sobre-nos" class="about">
             <div class="container py-5">
-                <div class="row align-items-center">
-                    <div class="col-lg-5 d-flex flex-column text-center justify-content-center">
+                <div class="row">
+                    <div class="col-12 d-flex flex-column text-center justify-content-center">
                         <p class="titulo-empresa mb-0">Black é</p>
                         <span id="typewriter" class="typewriter-text" aria-live="polite"></span>
                         <p class="mt-3 text-empresa">
@@ -166,7 +172,8 @@ if ($siteUrl !== '') {
                                 href="<?= e($contatos['instagram']) ?>"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="btn-custom d-flex align-items-center gap-2"
+                                class="btn-custom gap-2"
+                                aria-label="Instagram da Black Conteúdo Criativo"
                             >
                                 <i class="bi bi-instagram" aria-hidden="true"></i> Instagram
                             </a>
@@ -174,16 +181,20 @@ if ($siteUrl !== '') {
                                 href="<?= e($whatsappUrl) ?>"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="btn-custom d-flex align-items-center gap-2"
+                                class="btn-custom gap-2"
+                                aria-label="Falar com a Black Conteúdo Criativo pelo WhatsApp"
                             >
                                 <i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp
                             </a>
                         </div>
                     </div>
 
-                    <div class="col-lg-7 card-zone">
-                        <div class="row align-items-center">
-                            <div class="col-12 col-lg-5 text-center mb-4 mb-lg-0">
+                </div>
+
+                <div class="row g-5 align-items-start mt-4">
+                    <div class="col-12 col-lg-6 card-zone">
+                        <div class="row profile-card">
+                            <div class="col-12 col-md-5 text-center mb-4 mb-md-0 d-flex flex-column align-items-center justify-content-center">
                                 <img
                                     src="img/foto-perfil.jpeg"
                                     class="rounded-circle mb-3 img-fluid"
@@ -192,9 +203,9 @@ if ($siteUrl !== '') {
                                     height="200"
                                 >
                                 <h2 class="h6 mb-0 fw-bold">Jessica Souza</h2>
-                                <small class="text-muted">Fundadora e Diretora Criativa</small>
+                                <small class="text-muted">Fundadora & Diretora Criativa</small>
                             </div>
-                            <div class="col-12 col-lg-7">
+                            <div class="col-12 col-md-7 profile-content">
                                 <h2 class="h5 fw-bold mb-4 title-dona text-center">A mente por trás da Black</h2>
                                 <p class="text-dona mb-3">
                                     Sou Jessica Souza, Social Media e Designer de redes sociais e, desde 2020, trabalho com redes sociais transformando perfis em vitrines estratégicas.
@@ -206,6 +217,96 @@ if ($siteUrl !== '') {
                                     Tudo isso com estratégia, estética e intenção. E hoje, estou aqui para transformar o seu perfil também.
                                 </p>
                                 <p class="fw-bold text-dona mb-0">Vamos criar algo grande?</p>
+                                <div class="profile-contacts d-flex justify-content-center gap-2 mt-4 flex-wrap">
+                                    <a
+                                        href="<?= e($jessica['instagram']) ?>"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn-custom gap-2"
+                                        aria-label="Instagram de Jessica Souza"
+                                    >
+                                        <i class="bi bi-instagram" aria-hidden="true"></i> Instagram
+                                    </a>
+                                    <a
+                                        href="<?= e($jessicaWhatsappUrl) ?>"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn-custom gap-2"
+                                        aria-label="Falar com Jessica Souza pelo WhatsApp"
+                                    >
+                                        <i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6 card-zone">
+                        <div class="row profile-card">
+                            <div class="col-12 col-md-5 text-center mb-4 mb-md-0 d-flex flex-column align-items-center justify-content-center">
+                                <?php if ($gabrielFotoDisponivel): ?>
+                                    <img
+                                        src="<?= e($gabriel['foto']) ?>"
+                                        class="rounded-circle mb-3 img-fluid"
+                                        alt="<?= e($gabriel['nome']) ?>, <?= e($gabriel['atuacao']) ?>"
+                                        width="200"
+                                        height="200"
+                                        loading="lazy"
+                                    >
+                                <?php else: ?>
+                                    <div class="profile-placeholder rounded-circle mb-3 mx-auto" aria-label="Foto de Gabriel Reis pendente">
+                                        <span aria-hidden="true">GR</span>
+                                    </div>
+                                <?php endif; ?>
+                                <h2 class="h6 mb-0 fw-bold"><?= e($gabriel['nome']) ?></h2>
+                                <small class="text-muted"><?= e($gabriel['atuacao']) ?></small>
+                            </div>
+
+                            <div class="col-12 col-md-7 profile-content">
+                                <h2 class="h5 fw-bold mb-4 title-dona text-center">Tecnologia e audiovisual</h2>
+                                <p class="text-dona mb-3">
+                                    Sou Gabriel Reis, Programador e Video Maker, e trabalho na criação de experiências digitais para marcas e profissionais.
+                                </p>
+                                <p class="text-dona mb-3">
+                                    Desenvolvo sites institucionais e landing pages com foco em clareza, funcionalidade e uma apresentação alinhada à identidade de cada projeto.
+                                </p>
+                                <p class="text-dona mb-3">
+                                    Também atuo com edição de vídeos, conectando tecnologia e conteúdo para fortalecer a presença da sua marca no digital.
+                                </p>
+                                <p class="fw-bold text-dona mb-0">Vamos tirar seu projeto do papel?</p>
+                                <div class="profile-contacts d-flex justify-content-center gap-2 mt-4 flex-wrap">
+                                    <?php if ($gabrielInstagramUrl !== ''): ?>
+                                        <a
+                                            href="<?= e($gabrielInstagramUrl) ?>"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="btn-custom gap-2"
+                                            aria-label="Instagram de Gabriel Reis"
+                                        >
+                                            <i class="bi bi-instagram" aria-hidden="true"></i> Instagram
+                                        </a>
+                                    <?php else: ?>
+                                        <span class="btn-custom is-disabled gap-2" aria-disabled="true" title="Instagram pendente de configuração">
+                                            <i class="bi bi-instagram" aria-hidden="true"></i> Instagram
+                                        </span>
+                                    <?php endif; ?>
+
+                                    <?php if ($gabrielWhatsappUrl !== ''): ?>
+                                        <a
+                                            href="<?= e($gabrielWhatsappUrl) ?>"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="btn-custom gap-2"
+                                            aria-label="Falar com Gabriel Reis pelo WhatsApp"
+                                        >
+                                            <i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp
+                                        </a>
+                                    <?php else: ?>
+                                        <span class="btn-custom is-disabled gap-2" aria-disabled="true" title="WhatsApp pendente de configuração">
+                                            <i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp
+                                        </span>
+                                    <?php endif; ?>
+                                </div>
                             </div>
                         </div>
                     </div>

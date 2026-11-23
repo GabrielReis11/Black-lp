@@ -9,6 +9,7 @@
   background-color: $color-black;
   color: $color-white;
   font-weight: 600;
+  text-decoration: none;
   @include transition;
 
   &:hover,
@@ -20,5 +21,15 @@
 
   i {
     font-size: 1.2rem;
+  }
+
+  &.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+
+    &:hover {
+      background-color: $color-black;
+      transform: none;
+    }
   }
 }
