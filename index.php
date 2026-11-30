@@ -195,13 +195,9 @@ if ($siteUrl !== '') {
                     <div class="col-12 col-lg-6 card-zone">
                         <div class="row profile-card">
                             <div class="col-12 col-md-5 text-center mb-4 mb-md-0 d-flex flex-column align-items-center justify-content-center">
-                                <img
-                                    src="img/foto-perfil.jpeg"
-                                    class="rounded-circle mb-3 img-fluid"
-                                    alt="Jessica Souza, fundadora da Black"
-                                    width="200"
-                                    height="200"
-                                >
+                                <span class="retrato-jessica mb-3">
+                                    <img src="img/foto-jessica.jpeg" alt="Jéssica Souza, fundadora da Black" width="200" height="200">
+                                </span>
                                 <h2 class="h6 mb-0 fw-bold">Jessica Souza</h2>
                                 <small class="text-muted">Fundadora & Diretora Criativa</small>
                             </div>
