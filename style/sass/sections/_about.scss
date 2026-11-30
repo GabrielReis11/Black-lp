@@ -1,6 +1,49 @@
 @use '../variables' as *;
 @use '../mixins' as *;
 
+.equipe-card {
+  background: $color-dark;
+  color: $color-white;
+  border-top: 4px solid $color-primary;
+}
+
+.equipe-card .btn-custom {
+  margin-top: auto;
+  color: $color-black;
+  background: $color-secondary;
+}
+
+.equipe-card .btn-custom:hover,
+.equipe-card .btn-custom:focus-visible {
+  color: $color-black;
+  background: $color-white;
+}
+
+.retrato-jessica {
+  display: block;
+  width: var(--retrato-tamanho, 10rem);
+  max-width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.about .retrato-jessica {
+  --retrato-tamanho: 12.5rem;
+}
+
+.retrato-jessica > img,
+.about .card-zone .retrato-jessica > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transform: scale(2.4);
+  transform-origin: 42% 19%;
+  filter: grayscale(1);
+}
+
 .about {
   @include flex-center;
   min-height: 50vh;

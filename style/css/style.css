@@ -152,6 +152,49 @@ section {
     transform: translateY(10px);
   }
 }
+.equipe-card {
+  background: #111111;
+  color: #ffffff;
+  border-top: 4px solid #f025a1;
+}
+
+.equipe-card .btn-custom {
+  margin-top: auto;
+  color: #000000;
+  background: #ff65c3;
+}
+
+.equipe-card .btn-custom:hover,
+.equipe-card .btn-custom:focus-visible {
+  color: #000000;
+  background: #ffffff;
+}
+
+.retrato-jessica {
+  display: block;
+  width: var(--retrato-tamanho, 10rem);
+  max-width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.about .retrato-jessica {
+  --retrato-tamanho: 12.5rem;
+}
+
+.retrato-jessica > img,
+.about .card-zone .retrato-jessica > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  transform: scale(2.4);
+  transform-origin: 42% 19%;
+  filter: grayscale(1);
+}
+
 .about {
   display: flex;
   align-items: center;
@@ -421,6 +464,42 @@ section {
 }
 .footer .copyright {
   font-size: 0.9rem;
+}
+
+.catalogo-card {
+  color: #ffffff;
+  background: #111111;
+  border-top: 4px solid #f025a1;
+}
+
+.catalogo-card .bi {
+  color: #ff65c3;
+}
+
+.catalogo-card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.catalogo-card:hover h2 a,
+.catalogo-card:focus-within h2 a {
+  color: #ff65c3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalogo-card {
+    transition: transform 180ms ease-out;
+  }
+
+  .catalogo-card:hover,
+  .catalogo-card:focus-within {
+    transform: translateY(-3px);
+  }
+}
+
+.catalogo-card:focus-within {
+  outline: 3px solid #f025a1;
+  outline-offset: 3px;
 }
 
 /*# sourceMappingURL=style.css.map */
