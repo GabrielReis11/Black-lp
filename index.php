@@ -261,7 +261,7 @@ if ($siteUrl !== '') {
                 <ul class="home-services-list list-unstyled mb-0">
                     <?php foreach ($servicos as $slugServico => $itemServico): ?>
                         <li>
-                            <a class="service-pill" href="servicos.php?servico=<?= e($slugServico) ?>">
+                            <a class="service-pill" href="/servicos?servico=<?= e($slugServico) ?>">
                                 <i class="bi bi-<?= e($itemServico['icone']) ?>" aria-hidden="true"></i>
                                 <span><?= e($itemServico['nome']) ?></span>
                             </a>

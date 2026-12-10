@@ -1,0 +1,17 @@
+DirectoryIndex index.php
+Options -MultiViews
+
+RewriteEngine On
+
+# Redireciona apenas pedidos do navegador, sem afetar a reescrita interna.
+RewriteCond %{THE_REQUEST} \s/+index\.php[?\s] [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+(sobre|servicos|projetos|contato)\.php[?\s] [NC]
+RewriteRule ^(sobre|servicos|projetos|contato)\.php$ /$1 [R=301,L]
+
+# Mantém uma única URL e os caminhos relativos dos arquivos estáticos.
+RewriteRule ^(sobre|servicos|projetos|contato)/$ /$1 [R=301,L]
+
+# As páginas continuam em PHP; a extensão fica oculta na URL pública.
+RewriteRule ^(sobre|servicos|projetos|contato)$ $1.php [L]

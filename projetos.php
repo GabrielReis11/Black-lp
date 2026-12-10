@@ -14,7 +14,7 @@ require __DIR__ . '/include/interna-topo.php';
                     <?php elseif (!empty($trabalho['imagem'])): ?>
                         <img class="rounded mb-3" src="<?= e($trabalho['imagem']) ?>" width="150" alt="">
                     <?php endif; ?>
-                    <p class="mb-2"><a class="text-decoration-underline" href="servicos.php?servico=<?= e($chave) ?>"><?= e($item['nome']) ?></a></p>
+                    <p class="mb-2"><a class="text-decoration-underline" href="/servicos?servico=<?= e($chave) ?>"><?= e($item['nome']) ?></a></p>
                     <h2 class="h3"><?= e($trabalho['nome']) ?></h2>
                     <?php if ($trabalho['descricao'] !== ''): ?>
                         <p><?= e($trabalho['descricao']) ?></p>
