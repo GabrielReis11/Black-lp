@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/include/infos.php';
+$servicos = require __DIR__ . '/include/servicos.php';
 
 $whatsappUrl = getWhatsLink($contatos);
 $jessicaWhatsappUrl = getWhatsLink(['whatsapp' => $jessica['whatsapp']]);
@@ -36,22 +37,7 @@ if ($siteUrl !== '') {
 <!doctype html>
 <html lang="pt-BR">
 <head>
-    <!-- Google Tag Manager -->
-    <script>
-        (function (w, d, s, l, i) {
-            w[l] = w[l] || [];
-            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-
-            var firstScript = d.getElementsByTagName(s)[0];
-            var tagManagerScript = d.createElement(s);
-            var dataLayerParam = l !== 'dataLayer' ? '&l=' + l : '';
-
-            tagManagerScript.async = true;
-            tagManagerScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dataLayerParam;
-            firstScript.parentNode.insertBefore(tagManagerScript, firstScript);
-        })(window, document, 'script', 'dataLayer', 'GTM-NMJ5PBSJ');
-    </script>
-    <!-- End Google Tag Manager -->
+    <?php require __DIR__ . '/include/gtm-head.php'; ?>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -89,50 +75,9 @@ if ($siteUrl !== '') {
     <?php require __DIR__ . '/include/cdns.php'; ?>
 </head>
 <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-        <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-NMJ5PBSJ"
-            height="0"
-            width="0"
-            style="display:none;visibility:hidden"
-            title="Google Tag Manager"
-        ></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
+    <?php require __DIR__ . '/include/gtm-body.php'; ?>
 
-    <header>
-        <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-dark" aria-label="Navegação principal">
-            <div class="container">
-                <a class="navbar-brand" href="#inicio" aria-label="Black Conteúdo Criativo — início">
-                    <img src="img/logo-nav.png" alt="Black Conteúdo Criativo" width="125" height="auto">
-                </a>
-
-                <button
-                    class="navbar-toggler d-lg-none text-white border-white"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarContent"
-                    aria-controls="navbarContent"
-                    aria-expanded="false"
-                    aria-label="Abrir menu"
-                >
-                    <span class="navbar-menu-icon" aria-hidden="true">☰</span>
-                </button>
-
-                <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link" href="#sobre-nos">Sobre nós</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#clientes">Clientes</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#depoimentos">Depoimentos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#metricas">Métricas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#planos">Planos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#fale-conosco">Fale conosco</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+    <?php $pagina = 'inicio'; require __DIR__ . '/include/menu.php'; ?>
 
     <main>
         <section id="inicio" class="hero position-relative" aria-labelledby="titulo-principal">
@@ -307,6 +252,22 @@ if ($siteUrl !== '') {
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="servicos" class="home-services py-5 text-center" aria-labelledby="titulo-servicos">
+            <div class="container">
+                <h2 id="titulo-servicos" class="fw-bold mb-4">Nossos serviços</h2>
+                <ul class="home-services-list list-unstyled mb-0">
+                    <?php foreach ($servicos as $slugServico => $itemServico): ?>
+                        <li>
+                            <a class="service-pill" href="servicos.php?servico=<?= e($slugServico) ?>">
+                                <i class="bi bi-<?= e($itemServico['icone']) ?>" aria-hidden="true"></i>
+                                <span><?= e($itemServico['nome']) ?></span>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
             </div>
         </section>
 
@@ -543,13 +504,7 @@ if ($siteUrl !== '') {
         </section>
     </main>
 
-    <footer id="footer" class="footer">
-        <div class="container">
-            <p class="copyright text-center mb-0 py-2">
-                &copy; <?= date('Y') ?> Black Conteúdo Criativo
-            </p>
-        </div>
-    </footer>
+    <?php require __DIR__ . '/include/footer.php'; ?>
 
     <?php require __DIR__ . '/include/scripts.php'; ?>
 </body>

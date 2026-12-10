@@ -1,7 +1,8 @@
 @use '../variables' as *;
 @use '../mixins' as *;
 
-.catalogo-card {
+.catalogo-card,
+.trabalho-card {
   color: $color-white;
   background: $color-dark;
   border-top: 4px solid $color-primary;
@@ -35,6 +36,252 @@
 .catalogo-card:focus-within {
   outline: 3px solid $color-primary;
   outline-offset: 3px;
+}
+
+.trabalho-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  .trabalho-card-capa {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: clamp(11rem, 26vw, 14rem);
+    aspect-ratio: 1.7;
+    background-color: var(--trabalho-card-cor-capa, #{$color-white});
+    object-fit: contain;
+  }
+
+  &[data-capa-preenchida] .trabalho-card-capa {
+    object-fit: cover;
+  }
+
+  .trabalho-card-conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: clamp(1rem, 1.75vw, 1.25rem);
+  }
+
+  h3 {
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .btn-custom {
+    align-self: flex-end;
+    min-height: 2.25rem;
+    margin-top: auto;
+    padding: 0.3125rem 0.6875rem;
+    background-color: $color-secondary;
+    color: $color-black;
+    font-size: 0.8125rem;
+    transition: background-color 180ms ease-in-out, color 180ms ease-in-out, transform 180ms ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+      background-color: $color-white;
+      color: $color-black;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-secondary;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+      transform: none;
+    }
+  }
+}
+
+.trabalhos-fotografia .trabalho-card-capa {
+  aspect-ratio: 4 / 3;
+  object-position: center 40%;
+}
+
+.trabalhos-sites {
+  .trabalho-card {
+    position: relative;
+  }
+
+  .trabalho-card-capa {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .btn-custom {
+    transform: none;
+  }
+}
+
+.reel-clientes:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.reel-cliente {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: $color-black;
+  color: $color-white;
+  font: inherit;
+  font-weight: 600;
+
+  &:hover,
+  &[aria-pressed='true'] {
+    background: $color-secondary;
+    color: $color-black;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-black;
+    outline-offset: 3px;
+  }
+}
+
+.reel-capa {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  background: $color-black;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-secondary;
+    outline-offset: -5px;
+  }
+
+  &:hover .reel-play,
+  &:focus-visible .reel-play {
+    background: $color-secondary;
+    color: $color-black;
+  }
+}
+
+.reel-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: auto;
+  border-radius: 50%;
+  background: rgba($color-black, 0.75);
+  color: $color-white;
+  font-size: 2rem;
+}
+
+.reel-modal .modal-dialog {
+  max-width: 28rem;
+}
+
+.reel-modal video {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  aspect-ratio: 9 / 16;
+  background: $color-black;
+}
+
+.projeto-reel {
+  display: block;
+  width: 100%;
+  max-height: 32rem;
+  aspect-ratio: 9 / 16;
+  background: $color-black;
+}
+
+.home-services {
+  background-color: $color-white;
+  color: $color-black;
+}
+
+.home-services-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+
+  @media (max-width: 1199.98px) {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+}
+
+.service-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem 0.5rem 0.625rem;
+  border-radius: 999px;
+  background-color: $color-black;
+  color: $color-white;
+  font-family: $font-main;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  .bi {
+    display: grid;
+    flex: 0 0 2rem;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 50%;
+    background-color: rgba($color-secondary, 0.15);
+    color: $color-secondary;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: $color-secondary;
+    color: $color-black;
+
+    .bi {
+      background-color: rgba($color-black, 0.1);
+      color: inherit;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-black;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      transform 180ms ease-in-out,
+      background-color 180ms ease-in-out,
+      color 180ms ease-in-out;
+
+    .bi {
+      transition: background-color 180ms ease-in-out, color 180ms ease-in-out;
+    }
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-3px);
+    }
+  }
 }
 
 .services {

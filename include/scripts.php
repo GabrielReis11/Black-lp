@@ -1,9 +1,5 @@
-<!-- Bootstrap 5 -->
-<script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
-    crossorigin="anonymous"
-></script>
+<?php require __DIR__ . '/bootstrap.php'; ?>
+<script src="include/analytics-events.js" defer></script>
 
 <?php if (!empty($plugins['particles'])): ?>
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
@@ -83,7 +79,7 @@
         <?php if (!empty($plugins['particles'])): ?>
         const particlesElement = document.getElementById('particles-js');
 
-        if (particlesElement) {
+        if (particlesElement && typeof particlesJS !== 'undefined') {
             particlesJS.load('particles-js', 'include/particlesjs-config.json');
         }
         <?php endif; ?>
@@ -97,21 +93,6 @@
 
         updateNavbar();
         window.addEventListener('scroll', updateNavbar, { passive: true });
-
-        document.querySelectorAll('a.nav-link[href^="#"]').forEach(function (anchor) {
-            anchor.addEventListener('click', function (event) {
-                const target = document.querySelector(this.getAttribute('href'));
-
-                if (!target) {
-                    return;
-                }
-
-                event.preventDefault();
-                const offset = 40;
-                const top = target.getBoundingClientRect().top + window.scrollY - offset;
-                window.scrollTo({ top: top, behavior: 'smooth' });
-            });
-        });
 
         const logoItems = document.querySelectorAll('.logo-item img');
         const highlightLogo = document.getElementById('highlightLogo');
